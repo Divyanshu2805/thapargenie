@@ -27,7 +27,7 @@ Every figure in an answer is checked against the sources it cites before the ans
 | | |
 |---|---|
 | **App** | [thapargenie.dev](https://thapargenie.dev) |
-| **Demo login** | `demo@thapargenie.dev` / `demo1234` |
+| **Demo login** | `demo@thapargenie.dev` / `Demo@1234` |
 
 The demo account is shared and resets every day. The API sleeps when idle, so the first request after a quiet spell takes up to a minute.
 
@@ -54,6 +54,9 @@ The demo account is shared and resets every day. The API sleeps when idle, so th
 
 | | |
 |---|---|
+| Hybrid search | Fusing vector and full-text search by rank lifts recall@5 from **0.94** (vector only) and 0.75 (full-text only) to **1.00** on the production knowledge base of 1,341 documents, and MRR from 0.90 to 0.95 |
+| Faster answers | A low reasoning level cuts time to the first word by **43%** (6.5 → 3.7 s at the median, 11.2 → 4.0 s at p90). Running the keyword search while the question is embedded cuts retrieval from 1.1 s to 0.55–0.73 s |
+| Semantic cache | A repeated question gets its first word **82% sooner** (3.8 → 0.7 s), with the same cited answer |
 | Capacity | Load testing showed worker threads, not CPU, were the limit: **4× the answers per minute** on the same half CPU (74 → 294) by giving each worker more threads. 400 simulated students with no failed requests |
 | Tests | 597 backend and 246 frontend tests, 5 browser journeys against the whole stack; 92% statement coverage of the core apps, with an 80% floor in CI |
 

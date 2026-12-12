@@ -16,7 +16,7 @@
 
 ## Results
 
-- [Project metrics](metrics.md): capacity and tests.
+- [Project metrics](metrics.md): search quality, speed, capacity and tests.
 - [Load testing](load-testing.md): what one instance carries, and why.
 
 ## Running it
