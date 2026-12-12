@@ -76,7 +76,7 @@ jobs:
   demo:
     # Puts the public demo account (Demo User) back: removes what the last visitor did and
     # asks any missing sample question again. A day with no changes makes no AI calls. The
-    # Firebase account itself is made once by hand (docs/deployment/operations.md).
+    # Firebase account itself is made once by hand (docs/deployment/README.md).
     if: >-
       (github.event_name == 'schedule' && github.event.schedule == '0 22 * * *' && vars.MAINTENANCE_ENABLED == 'true')
       || (github.event_name == 'workflow_dispatch' && inputs.job == 'demo')

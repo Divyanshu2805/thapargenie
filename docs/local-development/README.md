@@ -1,13 +1,7 @@
 # Local development
 
 Getting ThaparGenie running on your machine. About 15 minutes with the accounts ready.
-
-| Page | Covers |
-|---|---|
-| This page | Prerequisites and first-time setup |
-| [Configuration](configuration.md) | Every environment variable for the API and the web app |
-| [Commands](commands.md) | Day-to-day commands and every management command |
-| [Troubleshooting](troubleshooting.md) | Problems that have come up, and their fixes |
+Every environment variable is in [configuration](configuration.md).
 
 ## Prerequisites
 
@@ -116,3 +110,12 @@ The offline provider is a deterministic stand-in, not a model: it quotes the fir
 back. It is what the end-to-end tests and the load test use, and production settings refuse
 it. Sign-in can use the Firebase Auth emulator the same way (`FIREBASE_AUTH_EMULATOR_HOST`
 on the API and `VITE_FIREBASE_AUTH_EMULATOR_URL` in the web app).
+
+## Tests
+
+```bash
+pytest --cov                     # backend, from the repository root, database running
+cd Frontend && npm test          # web app
+cd Frontend && npx firebase-tools emulators:exec --config ../firebase.json --only auth \
+  --project demo-thapargenie "npm run test:e2e"   # browser journeys
+```

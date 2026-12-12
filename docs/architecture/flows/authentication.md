@@ -49,7 +49,7 @@ answers. Until then every admin endpoint except `two-factor/…` returns 403 wit
 - The app's key is stored encrypted with a key derived from `DJANGO_SECRET_KEY`; backup
   codes are stored as keyed hashes.
 
-Recovery and the emergency switch are in [operations](../../deployment/operations.md#staff-two-factor).
+A lost device is reset with `manage.py reset_second_factor`, which is audited.
 
 ## Recent sign-in
 

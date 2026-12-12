@@ -17,7 +17,7 @@ scores never need to share a scale.
 
 - One system to run, back up and secure; passages and their vectors change in the same transaction.
 - Filters such as "searchable" and "current" are ordinary SQL.
-- Search quality is scored nightly against a fixed question set; recall@5 has been between 0.94 and 1.00 in the four production runs recorded in [project metrics](../../metrics.md#answer-quality).
+- Search quality is scored nightly against a fixed question set on production (`eval_rag`).
 - The keyword query is the slowest part of search, so it runs on its own connection while the phrasings are embedded.
 
 ## Alternatives considered

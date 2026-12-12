@@ -6,7 +6,7 @@ from google.genai import errors
 from rag.llm.base import BadResponse, EmbedTask, LLMError, QuotaExhausted, RetryableError, StreamEnd
 from rag.llm.client import LLM
 from rag.llm.fake import FakeProvider
-from rag.llm.gemini import _format_for_embedding, _translate, _uses_task_prefixes
+from rag.llm.gemini import _format_for_embedding, _http_options, _translate, _uses_task_prefixes
 
 
 def make_llm(provider, **options):
@@ -156,6 +156,18 @@ class GeminiHelperTests(SimpleTestCase):
             _format_for_embedding(['x', 'y'], EmbedTask.DOCUMENT, ['Fees', None]),
             ['title: Fees | text: x', 'title: none | text: y'],
         )
+
+    def test_calls_google_directly_without_a_relay(self):
+        options = _http_options(60, '', '')
+        self.assertEqual(options.timeout, 60000)
+        self.assertIsNone(options.base_url)
+        self.assertIsNone(options.headers)
+
+    def test_relay_gets_the_base_url_and_secret(self):
+        options = _http_options(30, 'https://relay.example', 'shh')
+        self.assertEqual(options.timeout, 30000)
+        self.assertEqual(options.base_url, 'https://relay.example')
+        self.assertEqual(options.headers, {'x-relay-secret': 'shh'})
 
     def _api_error(self, code, details):
         return errors.APIError(code, {'error': {'code': code, 'message': 'm', 'details': details}})

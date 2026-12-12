@@ -47,6 +47,8 @@ database (`ChatSettings`); see the [admin API](../api/admin.md#settings).
 |---|---|---|
 | `LLM_PROVIDER`, `EMBED_PROVIDER` | `gemini` | `gemini`, `openai` or `offline` |
 | `GEMINI_API_KEY`, `OPENAI_API_KEY` | none | For the chosen provider |
+| `GEMINI_BASE_URL` | none | Send Gemini calls through the relay in `relay/` instead of straight to Google. HTTPS in production |
+| `GEMINI_RELAY_SECRET` | none | The relay's `RELAY_SECRET`; required with `GEMINI_BASE_URL` in production |
 | `CHAT_MODEL` | none | Writes answers and reads scanned PDFs |
 | `FAST_MODEL` | none | Analysis, reranking, titles, summaries, suggestions; also the fallback for the chat model |
 | `EMBED_MODEL` | none | Embeddings |
@@ -127,7 +129,7 @@ documentation has the current list.
 | `DJANGO_ALLOWED_HOSTS` | Explicit host names; `*` is refused |
 | `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS` | `https://` only |
 | `DATABASE_URL`, `FIREBASE_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `CHAT_MODEL`, `FAST_MODEL`, `EMBED_MODEL`, and the key for the chosen provider | Required |
-| `TRUSTED_PROXY_COUNT` | The number of proxies that append to `X-Forwarded-For` (3 on Render). See [deployment](../deployment/README.md#the-proxy-count) |
+| `TRUSTED_PROXY_COUNT` | The number of proxies that append to `X-Forwarded-For` (3 on Render). See [deployment](../deployment/README.md#api-render) |
 
 The server process is configured in `gunicorn.conf.py`:
 

@@ -17,5 +17,6 @@ Why the system is shaped the way it is. Each record states the situation, the ch
 | [0011](0011-rate-limit-counters-in-process-memory.md) | Rate-limit counters in process memory |
 | [0012](0012-staff-two-factor-in-the-app.md) | Staff two-factor inside the app |
 | [0013](0013-revocation-check-cached-for-students.md) | Revocation check cached for students |
+| [0014](0014-gemini-calls-through-a-relay.md) | Gemini calls through a relay |
 
 A new record is added when a choice would surprise someone reading the code, or when it trades one property for another on purpose.

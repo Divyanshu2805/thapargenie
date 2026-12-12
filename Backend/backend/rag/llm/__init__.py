@@ -26,7 +26,12 @@ def _build(name):
             raise ImproperlyConfigured('GEMINI_API_KEY is not set.')
         from rag.llm.gemini import GeminiProvider
 
-        return GeminiProvider(settings.GEMINI_API_KEY, settings.LLM_TIMEOUT_SECONDS)
+        return GeminiProvider(
+            settings.GEMINI_API_KEY,
+            settings.LLM_TIMEOUT_SECONDS,
+            base_url=settings.GEMINI_BASE_URL,
+            relay_secret=settings.GEMINI_RELAY_SECRET,
+        )
     if name == 'openai':
         if not settings.OPENAI_API_KEY:
             raise ImproperlyConfigured('OPENAI_API_KEY is not set.')

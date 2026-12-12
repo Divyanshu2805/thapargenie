@@ -9,6 +9,7 @@ from .base import (
     EMBED_PROVIDER,
     FIREBASE_ALLOWED_SIGN_IN_PROVIDERS,
     FIREBASE_AUTH_EMULATOR_HOST,
+    GEMINI_BASE_URL,
     LLM_PROVIDER,
     SENTRY_DSN,
     SENTRY_TRACES_SAMPLE_RATE,
@@ -63,6 +64,10 @@ if STORAGE_BACKEND != 'supabase':
     raise ImproperlyConfigured('STORAGE_BACKEND must be supabase in production.')
 if LLM_PROVIDER == 'gemini' or EMBED_PROVIDER == 'gemini':
     required('GEMINI_API_KEY')
+if GEMINI_BASE_URL:
+    if not GEMINI_BASE_URL.startswith('https://'):
+        raise ImproperlyConfigured('GEMINI_BASE_URL must use HTTPS.')
+    required('GEMINI_RELAY_SECRET')
 if LLM_PROVIDER == 'openai' or EMBED_PROVIDER == 'openai':
     required('OPENAI_API_KEY')
 for model_setting in ('CHAT_MODEL', 'FAST_MODEL', 'EMBED_MODEL'):

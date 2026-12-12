@@ -8,4 +8,4 @@ Disallow: /settings/
 Disallow: /s/
 Disallow: /auth/
 
-Sitemap: https://thapargenie.divyanshuagrahari.dev/sitemap.xml
+Sitemap: https://thapargenie.dev/sitemap.xml
