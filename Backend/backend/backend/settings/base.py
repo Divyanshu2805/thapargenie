@@ -252,6 +252,10 @@ SPECTACULAR_SETTINGS = {
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
 EMBED_PROVIDER = os.getenv("EMBED_PROVIDER", "gemini").strip().lower()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+# Optional relay for Gemini calls (relay/), for hosts whose address Google refuses.
+# Empty calls Google directly.
+GEMINI_BASE_URL = os.getenv("GEMINI_BASE_URL", "").strip().rstrip("/")
+GEMINI_RELAY_SECRET = os.getenv("GEMINI_RELAY_SECRET", "").strip()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 CHAT_MODEL = os.getenv("CHAT_MODEL", "").strip()
 FAST_MODEL = os.getenv("FAST_MODEL", "").strip()

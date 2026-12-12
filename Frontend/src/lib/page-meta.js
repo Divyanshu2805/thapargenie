@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom';
 // and the privacy notice are meant for search engines; everything else needs a sign-in
 // or is a private link, and is marked noindex (robots.txt keeps crawlers out as well).
 
-export const SITE_URL = 'https://thapargenie.divyanshuagrahari.dev';
+export const SITE_URL = 'https://thapargenie.dev';
 const NAME = 'ThaparGenie';
 
 const PUBLIC_PAGES = {

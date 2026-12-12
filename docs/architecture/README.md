@@ -9,11 +9,11 @@ live in a private storage bucket.
 
 | Part | Host |
 |---|---|
-| Web app | Firebase Hosting, at [thapargenie.divyanshuagrahari.dev](https://thapargenie.divyanshuagrahari.dev) |
+| Web app | Firebase Hosting, at [thapargenie.dev](https://thapargenie.dev) |
 | API | Render web service, Singapore: gunicorn, 2 workers of 8 threads |
 | Database and uploaded files | Supabase, Singapore |
 | Sign-in | Firebase Authentication, in a project separate from development |
-| Answers and embeddings | Google Gemini API (an OpenAI adapter is included) |
+| Answers and embeddings | Google Gemini API, reached through a Cloud Run relay (an OpenAI adapter is included) |
 | Scheduled jobs | GitHub Actions: daily purge and search-quality check, weekly encrypted backup and re-read of web pages |
 
 How a change reaches production is in [deployment](../deployment/README.md).
@@ -46,25 +46,6 @@ staff, `retention.py` for what `purge_data` deletes, and `tests/`.
 
 ## Web app
 
-`Frontend/src` is split by feature.
-
-| Path | Holds |
-|---|---|
-| `features/chat` | The chat home, a conversation, the composer, messages, sources, search, share, export |
-| `features/admin` | The dashboard pages, loaded as a separate chunk students never download |
-| `features/landing`, `help`, `notices`, `feedback`, `settings`, `privacy`, `shared` | One page each |
-| `auth`, `views/auth`, `utils` | Firebase sign-in, the session and the authenticated API client |
-| `lib` | The fetch wrapper, the event-stream reader, API calls by area, query client, small helpers |
-| `components` | The app shell and sidebar, and `ui/` primitives (shadcn/ui on Radix) |
-
-Server state is held by TanStack Query; there is no global store. The first screen ships
-in one bundle and every later page is loaded on demand.
-
-## Read next
-
-- [Asking a question](flows/asking-a-question.md): from the request to a stored, cited answer.
-- [Ingestion](flows/ingestion.md): from an upload to searchable passages.
-- [Sign-in and access](flows/authentication.md): tokens, approval, staff and two-factor.
-- [Security model](security-model.md): the boundaries and where each is enforced.
-- [Decisions](decisions/README.md): why the system is shaped this way.
-- [Where to change things](where-to-change.md): the file to open for a given task.
+`Frontend/src` is split by feature (`features/chat`, `features/admin`, ...). Server state is
+held by TanStack Query, with no global store. The admin dashboard is a separate chunk that
+students never download.

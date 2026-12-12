@@ -66,15 +66,24 @@ def _usage(metadata):
     )
 
 
+def _http_options(timeout_seconds, base_url, relay_secret):
+    options = {'timeout': int(timeout_seconds * 1000)}
+    if base_url:
+        # Through the relay in relay/: same API, another sending address.
+        options['base_url'] = base_url
+        options['headers'] = {'x-relay-secret': relay_secret}
+    return types.HttpOptions(**options)
+
+
 class GeminiProvider(Provider):
     name = 'gemini'
 
-    def __init__(self, api_key, timeout_seconds=60):
+    def __init__(self, api_key, timeout_seconds=60, *, base_url='', relay_secret=''):
         # The client is kept for the process lifetime; a discarded client closes its
         # HTTP pool and later calls fail.
         self._client = genai.Client(
             api_key=api_key,
-            http_options=types.HttpOptions(timeout=int(timeout_seconds * 1000)),
+            http_options=_http_options(timeout_seconds, base_url, relay_secret),
         )
 
     def embed(self, texts, *, model, dimensions, task, titles=None):
