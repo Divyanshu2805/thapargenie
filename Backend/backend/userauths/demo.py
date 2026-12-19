@@ -16,7 +16,7 @@ DEMO_LAST_NAME = 'User'
 DEMO_DISPLAY_NAME = f'{DEMO_FIRST_NAME} {DEMO_LAST_NAME}'
 DEMO_PROFILE = {'campus': 'Patiala', 'program': 'B.E. Computer Engineering', 'academic_year': 1}
 # Public, like the email. Easy to type; Firebase needs at least 6 characters.
-DEFAULT_DEMO_PASSWORD = 'demo1234'  # noqa: S105
+DEFAULT_DEMO_PASSWORD = 'Demo@1234'  # noqa: S105
 
 # The questions the demo account starts the day with, oldest first.
 DEMO_QUESTIONS = (
